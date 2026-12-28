@@ -1,0 +1,100 @@
+name: 'CrossReq for GitHub — ReqIF 1.2 & Requirements Traceability Gate'
+description: 'Zero-egress ReqIF 1.2 & requirements traceability PR gate mapping specs to source, unit tests, Jira keys & SARIF.'
+author: 'Gilman Apps'
+branding:
+  icon: 'git-pull-request'
+  color: 'purple'
+
+inputs:
+  scan-dir:
+    description: 'Local repository directory to scan for requirements specs, source code, and unit tests.'
+    required: false
+    default: '.'
+  spec-paths:
+    description: 'Comma-separated paths to ReqIF 1.2 (.reqif/.xml) or requirements.json/requirements.yml files (auto-discovered if omitted).'
+    required: false
+    default: ''
+  source-dirs:
+    description: 'Comma-separated relative directories to scan for source and test references (defaults to full scan-dir).'
+    required: false
+    default: ''
+  test-patterns:
+    description: 'Comma-separated path or filename markers classifying files as unit/verification tests.'
+    required: false
+    default: 'test,tests,__tests__,spec,specs,.test.,.spec.,_test.'
+  standards:
+    description: 'Comma-separated target compliance standards (e.g. ISO 26262,IEC 62304,DO-178C,SOC 2).'
+    required: false
+    default: 'ISO 26262,IEC 62304,DO-178C,SOC 2'
+  require-all-implemented:
+    description: 'Fail check if any requirement is an orphan with zero implementing source references (true/false).'
+    required: false
+    default: 'true'
+  require-safety-critical-tested:
+    description: 'Fail check if any safety-critical requirement lacks unit/verification test coverage (true/false).'
+    required: false
+    default: 'true'
+  require-all-tested:
+    description: 'Fail check if any requirement (including non-critical) lacks unit test references (true/false).'
+    required: false
+    default: 'false'
+  fail-on-dangling-refs:
+    description: 'Fail check when code or tests reference unknown or deleted REQ-/SPEC- identifiers (true/false).'
+    required: false
+    default: 'true'
+  audit-history-path:
+    description: 'Optional local JSON file path for newest-first traceability audit history persistence.'
+    required: false
+    default: ''
+  repository:
+    description: 'Repository identifier in owner/repo format.'
+    required: false
+    default: ''
+  pr-number:
+    description: 'Pull request number or change request reference.'
+    required: false
+    default: ''
+  head-sha:
+    description: 'Head commit SHA being gated.'
+    required: false
+    default: ''
+  output-dir:
+    description: 'Local runner directory for crossreq-traceability.json, crossreq.sarif, and crossreq-matrix.csv.'
+    required: false
+    default: 'crossreq-reports'
+  fail-on-violation:
+    description: 'Exit non-zero when blocking traceability violations are detected (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  passed:
+    description: 'Whether all CrossReq requirements traceability checks passed (true/false).'
+  requirement-count:
+    description: 'Total number of parsed requirements across ReqIF 1.2, YAML, and JSON specs.'
+  covered-count:
+    description: 'Number of requirements linked to implementing source code.'
+  tested-count:
+    description: 'Number of requirements linked to unit or verification tests.'
+  coverage-percent:
+    description: 'Percentage of requirements with both source implementation and test coverage.'
+  orphan-count:
+    description: 'Number of orphan requirements with zero implementing source code.'
+  untested-critical-count:
+    description: 'Number of safety-critical requirements missing verification test coverage.'
+  dangling-ref-count:
+    description: 'Number of code or test references pointing to unknown/deleted requirement IDs.'
+  violation-count:
+    description: 'Total number of blocking traceability violations.'
+  attestation-sha256:
+    description: 'Deterministic SHA-256 hex digest of the tamper-evident traceability matrix payload.'
+  report-path:
+    description: 'Local path to generated crossreq-traceability.json.'
+  sarif-path:
+    description: 'Local path to generated SARIF 2.1.0 crossreq.sarif.'
+  csv-path:
+    description: 'Local path to generated formula-safe RFC-4180 crossreq-matrix.csv.'
+
+runs:
+  using: 'node20'
+  main: 'src/runner.mjs'

@@ -1,0 +1,15 @@
+{
+  "name": "@gilmanapps/crossreq-github",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrossReq for GitHub — Zero-Source-Egress ReqIF 1.2 & Bidirectional Requirements Traceability Gate Action",
+  "type": "module",
+  "main": "src/runner.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "author": "Gilman Apps <support@gilmanapps.com>",
+  "homepage": "https://www.gilmanapps.com/docs/crossreq-github",
+  "license": "MIT"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "CrossReq for GitHub",
+  "url": "https://www.gilmanapps.com/docs/crossreq-github",
+  "description": "Zero-source-egress ReqIF 1.2 & bidirectional requirements traceability PR gate by Gilman Apps. Verifies Requirement-to-Code-to-Test coverage for ISO 26262, IEC 62304, DO-178C & SOC 2 inside your runner with zero repository contents permission.",
+  "hook_attributes": {
+    "url": "https://webhooks.gilmanapps.com/webhooks/github/crossreq-github",
+    "active": true
+  },
+  "redirect_url": "https://www.gilmanapps.com/docs/crossreq-github?installed=true",
+  "callback_urls": [
+    "https://www.gilmanapps.com/docs/crossreq-github?installed=true"
+  ],
+  "setup_url": "https://www.gilmanapps.com/docs/crossreq-github#setup",
+  "public": true,
+  "default_permissions": {
+    "checks": "write",
+    "statuses": "write",
+    "pull_requests": "read",
+    "metadata": "read"
+  },
+  "default_events": [
+    "check_run",
+    "check_suite",
+    "pull_request",
+    "pull_request_review"
+  ],
+  "gilmanapps_metadata": {
+    "appId": "gilman-github-crossreq-v1",
+    "publisher": "Gilman Apps",
+    "supportEmail": "support@gilmanapps.com",
+    "privacyUrl": "https://www.gilmanapps.com/privacy",
+    "termsUrl": "https://www.gilmanapps.com/terms",
+    "zeroSourceCodePermission": true,
+    "zeroPiiStorage": true
+  }
+}
